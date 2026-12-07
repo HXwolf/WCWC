@@ -1,0 +1,194 @@
+/* WEEDCLOUD AFFILIATE PAGE
+   Page-specific styling. Uses the existing site-wide style.css. */
+
+.affiliate-page {
+    max-width: 1200px;
+}
+
+.affiliate-intro {
+    text-align: center;
+    margin: 8px auto 26px;
+    padding: 10px 16px;
+}
+
+.affiliate-intro h1 {
+    color: var(--lime);
+    font-size: clamp(22px, 3vw, 34px);
+    letter-spacing: 4px;
+    text-shadow: 0 0 14px rgba(140, 255, 0, 0.22);
+}
+
+.affiliate-intro p {
+    margin-top: 10px;
+    color: rgba(234, 255, 234, 0.68);
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.affiliate-tier {
+    position: relative;
+    margin: 18px auto;
+    padding: 24px;
+    background: var(--panel);
+    border: 2px solid var(--lime-soft);
+    box-shadow: 0 0 20px rgba(140, 255, 0, 0.07);
+}
+
+.affiliate-tier-featured {
+    min-height: 330px;
+    border-color: var(--lime);
+    box-shadow: 0 0 26px rgba(140, 255, 0, 0.13);
+}
+
+.affiliate-tier-middle {
+    width: 88%;
+    min-height: 270px;
+}
+
+.affiliate-tier-community {
+    width: 76%;
+    min-height: 230px;
+}
+
+.affiliate-tier-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(140, 255, 0, 0.28);
+}
+
+.affiliate-tier-heading h2 {
+    color: var(--lime);
+    font-size: 17px;
+    letter-spacing: 3px;
+}
+
+.affiliate-tier-heading span {
+    color: rgba(234, 255, 234, 0.42);
+    font: 11px monospace;
+    letter-spacing: 1px;
+}
+
+.affiliate-grid {
+    display: grid;
+    gap: 16px;
+    align-items: stretch;
+}
+
+.affiliate-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.affiliate-grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.affiliate-grid-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.affiliate-card {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 170px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 20px 12px;
+    color: #eaffea;
+    text-align: center;
+    text-decoration: none;
+    background: rgba(14, 25, 14, 0.92);
+    border: 1px solid rgba(101, 201, 0, 0.58);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.affiliate-card:hover,
+.affiliate-card:focus-visible {
+    z-index: 5;
+    transform: translateY(-4px);
+    border-color: var(--lime);
+    background: rgba(20, 37, 19, 0.98);
+    box-shadow: 0 0 18px rgba(140, 255, 0, 0.2);
+    outline: none;
+}
+
+.affiliate-logo-placeholder {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    padding: 8px;
+    color: var(--lime);
+    font: bold 12px monospace;
+    letter-spacing: 1px;
+    background: radial-gradient(circle, rgba(140, 255, 0, 0.13), rgba(4, 9, 4, 0.95) 72%);
+    border: 1px solid rgba(140, 255, 0, 0.55);
+    border-radius: 50%;
+}
+
+.affiliate-name {
+    color: var(--lime);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.affiliate-bio {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: calc(100% - 6px);
+    z-index: 8;
+    padding: 13px;
+    color: #eaffea;
+    font: 12px/1.5 Arial, Helvetica, sans-serif;
+    text-align: left;
+    background: rgba(3, 8, 3, 0.98);
+    border: 1px solid var(--lime);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65), 0 0 14px rgba(140, 255, 0, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-5px);
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+    pointer-events: none;
+}
+
+.affiliate-card:hover .affiliate-bio,
+.affiliate-card:focus-visible .affiliate-bio {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.affiliate-footer {
+    margin-top: 28px;
+}
+
+@media (max-width: 760px) {
+    .affiliate-tier,
+    .affiliate-tier-middle,
+    .affiliate-tier-community {
+        width: 100%;
+        padding: 18px 12px;
+    }
+
+    .affiliate-grid-two,
+    .affiliate-grid-three,
+    .affiliate-grid-four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .affiliate-tier-featured { min-height: 0; }
+    .affiliate-tier-middle,
+    .affiliate-tier-community { min-height: 0; }
+
+    .affiliate-tier-heading h2 { font-size: 14px; }
+}
+
+@media (max-width: 420px) {
+    .affiliate-grid-two,
+    .affiliate-grid-three,
+    .affiliate-grid-four {
+        grid-template-columns: 1fr;
+    }
+
+    .affiliate-card { min-height: 150px; }
+}
