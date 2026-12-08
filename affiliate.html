@@ -178,4 +178,47 @@
         </footer>
     </main>
 </body>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const pages = document.querySelectorAll(".community-page");
+    const prevButton = document.getElementById("communityPrev");
+    const nextButton = document.getElementById("communityNext");
+    const indicator = document.getElementById("communityPageIndicator");
+
+    let currentPage = 0;
+
+    function showCommunityPage(index) {
+        pages.forEach((page, i) => {
+            page.classList.toggle("active", i === index);
+        });
+
+        indicator.textContent =
+            "PAGE " + String(index + 1).padStart(2, "0") +
+            " / " + String(pages.length).padStart(2, "0");
+
+        prevButton.disabled = index === 0;
+        nextButton.disabled = index === pages.length - 1;
+    }
+
+    prevButton.addEventListener("click", function () {
+        if (currentPage > 0) {
+            currentPage--;
+            showCommunityPage(currentPage);
+        }
+    });
+
+    nextButton.addEventListener("click", function () {
+        if (currentPage < pages.length - 1) {
+            currentPage++;
+            showCommunityPage(currentPage);
+        }
+    });
+
+    showCommunityPage(currentPage);
+
+});
+</script>
+</body>
+</html>
 </html>
