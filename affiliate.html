@@ -181,43 +181,53 @@
 </body>
     <script>
 document.addEventListener("DOMContentLoaded", function () {
-
-    const pages = document.querySelectorAll(".community-page");
+    const pages = Array.from(document.querySelectorAll(".community-page"));
     const prevButton = document.getElementById("communityPrev");
     const nextButton = document.getElementById("communityNext");
     const indicator = document.getElementById("communityPageIndicator");
 
+    // Collect and shuffle all 12 Community Links cards.
+    const cards = Array.from(
+        document.querySelectorAll(".community-page .affiliate-card")
+    );
+
+    for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+
+    // Redistribute four shuffled cards onto each page.
+    pages.forEach((page, pageIndex) => {
+        page.replaceChildren(
+            ...cards.slice(pageIndex * 4, pageIndex * 4 + 4)
+        );
+    });
+
     let currentPage = 0;
 
     function showCommunityPage(index) {
+        currentPage = (index + pages.length) % pages.length;
+
         pages.forEach((page, i) => {
-            page.classList.toggle("active", i === index);
+            page.classList.toggle("active", i === currentPage);
         });
 
         indicator.textContent =
-            "PAGE " + String(index + 1).padStart(2, "0") +
+            "PAGE " + String(currentPage + 1).padStart(2, "0") +
             " / " + String(pages.length).padStart(2, "0");
-
-        prevButton.disabled = index === 0;
-        nextButton.disabled = index === pages.length - 1;
     }
 
+    // Wrap from the first page to the last.
     prevButton.addEventListener("click", function () {
-        if (currentPage > 0) {
-            currentPage--;
-            showCommunityPage(currentPage);
-        }
+        showCommunityPage(currentPage - 1);
     });
 
+    // Wrap from the last page to the first.
     nextButton.addEventListener("click", function () {
-        if (currentPage < pages.length - 1) {
-            currentPage++;
-            showCommunityPage(currentPage);
-        }
+        showCommunityPage(currentPage + 1);
     });
 
-    showCommunityPage(currentPage);
-
+    showCommunityPage(0);
 });
 </script>
 </body>
