@@ -192,3 +192,81 @@
 
     .affiliate-card { min-height: 150px; }
 }
+/* =========================================
+   COMMUNITY LINKS CAROUSEL
+   ========================================= */
+
+.community-carousel {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
+    align-items: center;
+    gap: 12px;
+}
+
+.community-pages {
+    min-width: 0;
+}
+
+.community-page {
+    display: none;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.community-page.active {
+    display: grid;
+}
+
+.community-arrow {
+    width: 42px;
+    height: 70px;
+    color: var(--lime);
+    font-size: 27px;
+    background: rgba(14, 25, 14, 0.92);
+    border: 1px solid var(--lime-soft);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.community-arrow:hover {
+    color: #050805;
+    background: var(--lime);
+    box-shadow: 0 0 16px rgba(140, 255, 0, 0.25);
+}
+
+.community-arrow:disabled {
+    opacity: 0.25;
+    cursor: default;
+    box-shadow: none;
+}
+
+.community-page-indicator {
+    margin-top: 18px;
+    color: var(--lime);
+    font: 12px monospace;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    .community-page {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .community-carousel {
+        grid-template-columns: 32px minmax(0, 1fr) 32px;
+        gap: 6px;
+    }
+
+    .community-arrow {
+        width: 32px;
+        height: 55px;
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 420px) {
+    .community-page {
+        grid-template-columns: 1fr;
+    }
+}
