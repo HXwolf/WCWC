@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
       "HigherEX HEXACHRON 6 vol.5 EP dropping 4/20, 2027! ..New GUTTAWOLF music also drops 2027!",
       "The Wolf don't mess with that irradiated bud! Respect the proper cure process!",
         "Huff and I puff the whole crop, hip-hop don't stop, but only Chain I rock start with a Block",
-        "Buzz buzz buzz.. it's all about legacy..."
+        "Buzz buzz buzz.. it's all about legacy...",
         "Stay curious. Stay informed. Stay Fresh.. Fresh Never Stale."
     ];
 
